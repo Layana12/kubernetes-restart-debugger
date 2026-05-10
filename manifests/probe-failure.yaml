@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: probe-failure-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: probe-failure-demo
+  template:
+    metadata:
+      labels:
+        app: probe-failure-demo
+    spec:
+      containers:
+        - name: probe-failure-demo
+          image: python:3.12-slim
+          command: ["python", "-m", "http.server", "8080"]
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /wrong-health-path
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /wrong-health-path
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5

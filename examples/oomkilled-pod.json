@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "name": "api-worker-7d9f"
+  },
+  "status": {
+    "phase": "Running",
+    "containerStatuses": [
+      {
+        "name": "api-worker",
+        "restartCount": 3,
+        "state": {
+          "waiting": {
+            "reason": "CrashLoopBackOff",
+            "message": "back-off 5m0s restarting failed container=api-worker pod=api-worker-7d9f"
+          }
+        },
+        "lastState": {
+          "terminated": {
+            "reason": "OOMKilled",
+            "exitCode": 137,
+            "message": "Container was killed because it exceeded memory limit"
+          }
+        }
+      }
+    ]
+  }
+}
